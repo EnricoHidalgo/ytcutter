@@ -1,0 +1,54 @@
+/* Telas de início e listas de cada seção. */
+.start {
+  position: relative; max-width: 760px; padding: 32px; border-radius: var(--r-lg); border: 1px solid var(--line);
+  background: var(--panel);
+  display: flex; flex-direction: column; gap: 16px;
+}
+.start-note { color: var(--muted); font-size: 13.5px; }
+.start-or { display: flex; align-items: center; gap: 12px; color: var(--faint); font-size: 12.5px; }
+.start-or::before, .start-or::after { content: ''; flex: 1; height: 1px; background: var(--line); }
+.loading { display: flex; flex-direction: column; gap: 8px; color: var(--muted); font-size: 13px; }
+
+.linkbar { display: flex; align-items: center; gap: 6px; padding: 5px 5px 5px 14px; background: var(--bg); border: 1px solid var(--line-2); border-radius: var(--r-md); transition: border-color .15s, box-shadow .15s; }
+.linkbar:focus-within { border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
+.linkbar-icon { color: var(--faint); flex: none; }
+.linkbar input { flex: 1; min-width: 0; border: 0; background: none; padding: 8px 4px; font-size: 14.5px; }
+.linkbar input:focus { outline: none; }
+.linkbar input::placeholder { color: var(--faint); }
+.linkbar-big { padding: 7px 7px 7px 18px; }
+.linkbar-big input { font-size: 16px; padding: 11px 6px; }
+.linkbar-big .btn-accent { padding: 11px 20px; font-size: 15px; }
+
+.drop {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; text-align: center; padding: 44px 24px;
+  border: 1.5px dashed var(--line-2); border-radius: var(--r-lg); background: var(--panel); cursor: pointer; transition: border-color .15s, background .15s;
+}
+.drop:hover, .drop.is-over { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 5%, var(--panel)); }
+.drop-icon { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--raise); color: var(--accent-text); }
+.drop-text b { display: block; font-size: 15px; font-weight: 600; }
+.drop-text small { display: block; color: var(--muted); margin-top: 3px; }
+.drop-compact { flex-direction: row; padding: 14px 18px; justify-content: flex-start; gap: 14px; text-align: left; }
+.drop-compact .drop-icon { width: 38px; height: 38px; border-radius: 11px; }
+
+/* imagens → JPEG XL */
+.files { list-style: none; margin: 14px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 10px; }
+.file { display: grid; grid-template-columns: 64px 1fr auto; align-items: center; gap: 12px; padding: 8px 8px 8px 8px; background: var(--panel); border: 1px solid var(--line); border-radius: var(--r-md); transition: border-color .2s; }
+.file.is-done { border-color: color-mix(in srgb, var(--ok) 35%, transparent); }
+.file.is-error { border-color: color-mix(in srgb, var(--danger) 35%, transparent); }
+.file-pv { width: 64px; height: 64px; border-radius: 8px; overflow: hidden; display: grid; place-items: center; color: var(--faint);
+  background: repeating-conic-gradient(var(--raise) 0 25%, var(--raise-2) 0 50%) 0 0 / 12px 12px; }
+.file-pv img { width: 100%; height: 100%; object-fit: cover; }
+.file-info { min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.file-info b { font-weight: 550; font-size: 13.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.file-meta { color: var(--faint); font-size: 12px; display: flex; gap: 8px; flex-wrap: wrap; }
+.file-acts { display: flex; gap: 2px; }
+.file-state .saved { display: inline-flex; align-items: center; gap: 3px; color: var(--muted); margin-left: 4px; }
+.file-state { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; color: var(--muted); margin-top: 2px; }
+.file-state.is-ok { color: var(--ok); }
+.file-state.is-err { color: var(--danger); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.file-state em { font-style: normal; font-weight: 700; }
+.file-state em.up { color: var(--danger); }
+.file-state .tag { font-size: 10.5px; padding: 0 6px; border-radius: 4px; background: var(--accent-soft); color: var(--accent-text); }
+.savings { display: flex; align-items: baseline; gap: 10px; }
+.savings b { font-size: 26px; font-weight: 750; letter-spacing: -.03em; color: var(--accent-text); }
+.savings span { color: var(--muted); font-size: 13px; }

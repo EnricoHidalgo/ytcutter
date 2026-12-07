@@ -1,0 +1,12 @@
+# binários de terceiros (pesados; o setup.ps1 baixa ou instala)
+bin/
+
+# dependências e saída do build (npm install / npm run build)
+node_modules/
+dist/
+
+# gerado pelo build.ps1 (vai para as Releases)
+YTCutter.exe
+launcher/lib/
+
+*.log

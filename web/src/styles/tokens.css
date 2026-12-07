@@ -1,0 +1,52 @@
+/* Cores, tipo e medidas. Cada seção tem a sua cor de destaque. */
+:root {
+  --bg: #15161B;
+  --side: #191A20;
+  --panel: #1E2027;
+  --raise: #262830;
+  --raise-2: #2F313B;
+  --line: rgba(255, 255, 255, .07);
+  --line-2: rgba(255, 255, 255, .13);
+  --text: #ECEDF2;
+  --muted: #A0A3B1;
+  --faint: #6E7180;
+  --stage: #0D0E11;
+  --danger: #FF8574;
+  --ok: #5BD9A5;
+
+  --font: 'Onest Variable', 'Segoe UI', system-ui, sans-serif;
+  --r-xs: 6px;
+  --r-sm: 9px;
+  --r-md: 12px;
+  --r-lg: 18px;
+
+  --accent: #F1BA2C;
+  --accent-ink: #2A1E00;
+  --accent-soft: rgba(241, 186, 44, .14);
+}
+
+[data-section=download] { --accent: #FF7059; --accent-ink: #2C0D08; --accent-soft: rgba(255, 112, 89, .14); --accent-text: #FF8A76; }
+[data-section=animate]  { --accent: #A897FF; --accent-ink: #1A1242; --accent-soft: rgba(168, 151, 255, .15); --accent-text: #B9ABFF; }
+[data-section=images]   { --accent: #4FD8B4; --accent-ink: #062A20; --accent-soft: rgba(79, 216, 180, .14); --accent-text: #6BE0C1; }
+
+/* tema claro: papel frio, tinta grafite; o palco do vídeo continua escuro */
+[data-theme=light] {
+  --bg: #F2F3F5;
+  --side: #FAFAFB;
+  --panel: #FFFFFF;
+  --raise: #F1F2F4;
+  --raise-2: #E2E4E9;
+  --line: rgba(20, 24, 33, .09);
+  --line-2: rgba(20, 24, 33, .16);
+  --text: #171920;
+  --muted: #555A68;
+  --faint: #858A97;
+  --stage: #17181D;
+  --danger: #D8432E;
+  --ok: #1E9A6B;
+  color-scheme: light;
+}
+[data-theme=light] [data-section=download], [data-theme=light][data-section=download] { --accent: #E9533B; --accent-ink: #FFFFFF; --accent-soft: rgba(233, 83, 59, .1); --accent-text: #C93D26; }
+[data-theme=light] [data-section=animate], [data-theme=light][data-section=animate] { --accent: #6C58E6; --accent-ink: #FFFFFF; --accent-soft: rgba(108, 88, 230, .1); --accent-text: #5642D1; }
+[data-theme=light] [data-section=images], [data-theme=light][data-section=images] { --accent: #12A07D; --accent-ink: #FFFFFF; --accent-soft: rgba(18, 160, 125, .1); --accent-text: #0B8565; }
+[data-theme=dark] { color-scheme: dark; }

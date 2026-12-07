@@ -1,0 +1,23 @@
+{
+  "name": "ytcutter",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Corta vídeos do YouTube ou do PC e exporta em MP4, MP3, GIF e JPEG XL.",
+  "type": "commonjs",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "start": "node server.js --open",
+    "server": "node server.js"
+  },
+  "dependencies": {
+    "@fontsource-variable/onest": "^5.3.2",
+    "lucide-react": "^1.88.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.3.1",
+    "vite": "^8.4.1"
+  }
+}
