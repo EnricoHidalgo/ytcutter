@@ -13,7 +13,7 @@ No GIF/JPEG XL e nas imagens, gerar só cria uma prévia. O arquivo vai para a p
 ## Instalar (Windows 10/11)
 
 ```powershell
-git clone https://github.com/<você>/ytcutter.git
+git clone https://github.com/EnricoHidalgo/ytcutter.git
 cd ytcutter
 powershell -ExecutionPolicy Bypass -File .\setup.ps1
 ```

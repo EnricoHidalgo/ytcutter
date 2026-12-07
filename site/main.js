@@ -1,7 +1,7 @@
 // YTCutter — site. Links de download e troca de idioma (PT/EN).
 
 // ---------- ajuste aqui ao publicar ----------
-const REPO = 'SEU-USUARIO/ytcutter';          // usuário/repositório no GitHub
+const REPO = 'EnricoHidalgo/ytcutter';        // usuário/repositório no GitHub
 const SETUP = 'YTCutter-Setup.exe';           // nome do instalador anexado em cada Release
 // -----------------------------------------------
 
