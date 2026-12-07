@@ -10,3 +10,6 @@ YTCutter.exe
 launcher/lib/
 
 *.log
+
+# gerado pelo release.ps1
+release/

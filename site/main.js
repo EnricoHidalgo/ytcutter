@@ -31,6 +31,7 @@ const EN = {
   'tabs.images': 'Images',
   'hero.f1': 'MP4, MP3, GIF and JPEG XL',
   'hero.f2': 'No account, no ads',
+  'hero.f3': 'Windows 10 and 11',
   'zoom.open': 'Enlarge image',
   'zoom.close': 'Close',
   'cmp.title': 'Drag and compare.',
@@ -41,12 +42,12 @@ const EN = {
   'cmp.alt.ours': 'Frame from the GIF made by YTCutter, with faithful colours',
   'cmp.alt.common': 'The same frame in a fixed-palette GIF, yellowish and grainy',
   'sav.title': 'The three files from the screenshot, before and after:',
-  'hero.title': 'The exact clip, in the right format.',
+  'hero.title': 'Clip videos and make GIFs without leaving your PC.',
   'hero.lead': 'Download from YouTube, make GIFs and JPEG XL, and shrink images without anything leaving your computer.',
   'cta.windows': 'Download for Windows',
   'cta.source': 'See the code',
   'cta.fine': 'Free. For PCs running Windows 10 or 11 (64-bit).',
-  'tools.title': 'Three tools, one window.',
+  'tools.title': 'What it does',
   'tools.dl.name': 'Download',
   'tools.dl.title': 'Video or just the audio, cut where you marked it.',
   'tools.dl.1': 'MP4 up to 4K or MP3 up to 320 kbps.',
@@ -90,7 +91,7 @@ const EN = {
   'get.req1': 'Windows 10 or 11, 64-bit',
   'get.req2': 'Internet only to download from YouTube',
   'get.req3': 'Free and open source',
-  'get.version': 'Version 2.0.0',
+  'get.version': 'Version 2.0.0, 225 MB installer',
   'foot.rights': 'Only download what you have the right to download. YTCutter is not affiliated with YouTube or Google.',
   'foot.credits': 'Sample images: <a href="https://peach.blender.org/">Big Buck Bunny</a>, © Blender Foundation, CC BY 3.0 licence. Uses <a href="https://ffmpeg.org/">FFmpeg</a>, <a href="https://github.com/yt-dlp/yt-dlp">yt-dlp</a> and <a href="https://github.com/libjxl/libjxl">libjxl</a>.',
   'foot.github': 'Code on GitHub',
@@ -292,9 +293,3 @@ if (savings && 'IntersectionObserver' in window) {
   }, { threshold: 0.4 }).observe(savings);
 }
 
-// ---------- luz que segue o cursor nos cartões ----------
-document.querySelectorAll('[data-spot]').forEach(el => el.addEventListener('pointermove', e => {
-  const r = el.getBoundingClientRect();
-  el.style.setProperty('--mx', e.clientX - r.left + 'px');
-  el.style.setProperty('--my', e.clientY - r.top + 'px');
-}));

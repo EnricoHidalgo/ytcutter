@@ -48,6 +48,8 @@ static class App
             return 0;
         }
 
+        if (args.Length > 0 && args[0] == "--uninstall") { Uninstall.Run(Array.IndexOf(args, "/S") > 0); return 0; }
+
         bool first;
         using (var mutex = new Mutex(true, "YTCutter.single-instance", out first))
         {
@@ -395,6 +397,45 @@ static class FolderPicker
         }
         catch { return null; }
         finally { Marshal.ReleaseComObject(dlg); }
+    }
+}
+
+// ---------- desinstalação (chamada por Configurações > Aplicativos) ----------
+static class Uninstall
+{
+    public static void Run(bool silent)
+    {
+        string installed = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), @"Programs\YTCutter");
+        string here = App.Here.TrimEnd('\\');
+        if (!silent && MessageBox.Show("Desinstalar o YTCutter?\n\nOs vídeos, GIFs e imagens que você salvou continuam onde estão.",
+            "YTCutter", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes) return;
+
+        // fecha cópias abertas (o servidor cai junto)
+        int me = Process.GetCurrentProcess().Id;
+        foreach (var p in Process.GetProcessesByName("YTCutter"))
+        {
+            if (p.Id == me) continue;
+            try { p.Kill(); p.WaitForExit(3000); } catch { }
+        }
+
+        foreach (var lnk in new[] {
+            Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Programs), "YTCutter.lnk"),
+            Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory), "YTCutter.lnk") })
+        {
+            try { File.Delete(lnk); } catch { }
+        }
+        try { Microsoft.Win32.Registry.CurrentUser.DeleteSubKeyTree(@"Software\Microsoft\Windows\CurrentVersion\Uninstall\YTCutter", false); } catch { }
+        try { Directory.Delete(App.Data, true); } catch { }
+
+ if (!silent) MessageBox.Show("O YTCutter foi desinstalado.", "YTCutter", MessageBoxButtons.OK, MessageBoxIcon.Information);
+
+        // só apaga a pasta se for a instalação (nunca uma pasta de desenvolvimento);
+        // espera este processo sair, porque o próprio .exe está dentro dela
+        if (string.Equals(here, installed, StringComparison.OrdinalIgnoreCase))
+        {
+            Process.Start(new ProcessStartInfo("cmd.exe", "/c ping 127.0.0.1 -n 3 >nul & rmdir /s /q \"" + installed + "\"")
+                { CreateNoWindow = true, UseShellExecute = false, WorkingDirectory = Path.GetTempPath() });
+        }
     }
 }
 

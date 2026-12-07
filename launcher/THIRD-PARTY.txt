@@ -1,0 +1,20 @@
+YTCutter inclui programas de terceiros, cada um com a sua licença:
+
+FFmpeg (bin\ffmpeg.exe, bin\ffprobe.exe)
+  Build "full" de gyan.dev, licença GPL v3.
+  Código-fonte: https://ffmpeg.org/download.html
+  Sobre o build: https://www.gyan.dev/ffmpeg/builds/
+
+yt-dlp (bin\yt-dlp.exe)
+  Licença Unlicense (domínio público). https://github.com/yt-dlp/yt-dlp
+
+Node.js (bin\node.exe)
+  Licença MIT. https://nodejs.org  https://github.com/nodejs/node
+
+libjxl (dentro do FFmpeg; bin\cjxl.exe quando presente)
+  Licença BSD-3-Clause. https://github.com/libjxl/libjxl
+
+Microsoft Edge WebView2 SDK (launcher\lib\*.dll)
+  Licença do SDK do WebView2. https://www.nuget.org/packages/Microsoft.Web.WebView2
+
+O código do próprio YTCutter: https://github.com/EnricoHidalgo/ytcutter

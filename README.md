@@ -83,6 +83,16 @@ O site de apresentação fica em `site/` e é estático, sem build. Para ver loc
 
 Antes de publicar, edite as duas linhas do topo de `site/main.js`: o usuário/repositório do GitHub e o nome do instalador anexado às Releases. O botão de download aponta para `releases/latest/download/<instalador>`.
 
+## Publicar uma versão
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .elease.ps1
+```
+
+O script compila a interface e o `YTCutter.exe`, junta os programas da pasta `bin\` (Node, FFmpeg, yt-dlp) e gera `release\YTCutter-Setup.exe`, com uns 225 MB. Esse instalador funciona sem internet e não pede administrador. Ele instala em `%LOCALAPPDATA%\Programs\YTCutter`, cria os atalhos e aparece em Configurações > Aplicativos para desinstalar. Para instalar sem janela, use `YTCutter-Setup.exe /S`.
+
+No GitHub, vá em **Releases > Draft a new release**, crie uma tag (ex.: `v2.0.0`), anexe o `YTCutter-Setup.exe` e publique. O botão do site baixa sempre o instalador da Release mais recente. Para isso funcionar, o repositório precisa ser público.
+
 ## Terceiros
 
 Usa [yt-dlp](https://github.com/yt-dlp/yt-dlp) (Unlicense), [FFmpeg](https://ffmpeg.org) (GPL no build *full*), [libjxl](https://github.com/libjxl/libjxl) (BSD), [Node.js](https://nodejs.org), React e [Lucide](https://lucide.dev). Nenhum deles vai no repositório. Baixe só o que você tem direito de baixar.

@@ -121,23 +121,11 @@ button { font: inherit; color: inherit; }
 
 /* ── topo: uma tela, texto à esquerda e monitor à direita ── */
 .hero { position: relative; display: grid; align-items: center; min-height: min(100svh, 940px); padding: 104px 0 48px; }
-.hero::before {
-  content: ''; position: absolute; inset: 0; pointer-events: none; z-index: -1;
-  background: radial-gradient(60% 55% at 72% 48%, color-mix(in srgb, var(--glow, var(--lilac)) 13%, transparent), transparent 70%),
-              radial-gradient(40% 40% at 10% 20%, rgba(255, 112, 89, .06), transparent 70%);
-  transition: background .8s;
-}
 .hero-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(32px, 4vw, 64px); align-items: center; }
 .hero-text { display: flex; flex-direction: column; align-items: flex-start; }
-.pill {
-  display: inline-flex; align-items: center; gap: 9px; padding: 6px 14px 6px 10px; border-radius: 99px; font-size: 14px; color: var(--muted);
-  background: rgba(255, 255, 255, .04); box-shadow: inset 0 0 0 1px var(--line);
-}
-.pill-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--teal); box-shadow: 0 0 0 4px rgba(79, 216, 180, .15); }
 .hero h1 {
-  margin-top: 22px; font-size: clamp(42px, 5.4vw, 76px); line-height: .98; font-weight: 760; letter-spacing: -.045em; max-width: 11ch;
-  overflow-wrap: break-word; min-width: 0;
-  background: linear-gradient(180deg, #fff 35%, #B4B6C2); -webkit-background-clip: text; background-clip: text; color: transparent;
+  margin-top: 0; font-size: clamp(42px, 5.4vw, 76px); line-height: .98; font-weight: 760; letter-spacing: -.045em; max-width: 11ch;
+  overflow-wrap: break-word; min-width: 0; color: var(--text);
 }
 .lead { margin-top: 22px; font-size: clamp(17px, 1.6vw, 20px); color: var(--muted); max-width: 40ch; line-height: 1.55; }
 .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
@@ -212,7 +200,7 @@ button { font: inherit; color: inherit; }
 .tools { padding-top: clamp(110px, 13vw, 170px); }
 .tool { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(28px, 5vw, 80px); align-items: center; margin-top: clamp(60px, 8vw, 110px); }
 .tool-flip .tool-text { order: 2; }
-.tool-name { display: inline-block; color: var(--tone); font-weight: 650; font-size: 15px; padding: 4px 12px; border-radius: 99px; background: color-mix(in srgb, var(--tone) 12%, transparent); }
+.tool-name { color: var(--tone); font-weight: 650; font-size: 15.5px; }
 .tool h3 { margin-top: 14px; font-size: clamp(26px, 3vw, 38px); line-height: 1.1; font-weight: 720; letter-spacing: -.03em; overflow-wrap: break-word; }
 .tool ul { list-style: none; padding: 0; margin-top: 22px; display: flex; flex-direction: column; gap: 12px; color: var(--muted); }
 .tool li { padding-left: 24px; position: relative; }
@@ -221,7 +209,7 @@ button { font: inherit; color: inherit; }
 .tool-shot img { border-radius: 16px; box-shadow: inset 0 0 0 1px var(--line-2), 0 40px 90px -40px rgba(0, 0, 0, .95), 0 0 0 1px var(--line-2); }
 .gif-shot {
   position: relative; display: grid; justify-items: center; gap: 18px; padding: clamp(24px, 5vw, 56px); border-radius: 20px; overflow: hidden;
-  background: radial-gradient(70% 60% at 50% 40%, color-mix(in srgb, var(--tone) 18%, transparent), transparent), var(--stage);
+  background: var(--stage);
   box-shadow: inset 0 0 0 1px var(--line);
 }
 .gif-shot img { width: 100%; max-width: 420px; border-radius: 10px; box-shadow: 0 30px 70px -26px rgba(0, 0, 0, .95); }
@@ -233,7 +221,6 @@ button { font: inherit; color: inherit; }
   counter-increment: step; position: relative; padding: 30px; border-radius: 18px; background: var(--panel); overflow: hidden;
   box-shadow: inset 0 0 0 1px var(--line); transition: transform .3s var(--ease), box-shadow .3s;
 }
-.steps li:hover { transform: translateY(-4px); box-shadow: inset 0 0 0 1px var(--line-2); }
 .steps li::before {
   content: counter(step); display: grid; place-items: center; width: 46px; height: 46px; border-radius: 13px; margin-bottom: 26px;
   font-size: 20px; font-weight: 750; color: var(--tone); background: color-mix(in srgb, var(--tone) 14%, transparent);
@@ -258,11 +245,9 @@ button { font: inherit; color: inherit; }
 .get-card {
   position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 40px; align-items: center; overflow: hidden;
   padding: clamp(32px, 5vw, 60px); border-radius: 26px;
-  background: radial-gradient(80% 120% at 100% 100%, rgba(255, 112, 89, .14), transparent 60%), var(--panel);
+  background: var(--panel);
   box-shadow: inset 0 0 0 1px var(--line);
 }
-/* a fita com as três cores das ferramentas */
-.get-card::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: linear-gradient(90deg, var(--coral) 0 33.3%, var(--lilac) 0 66.6%, var(--teal) 0); }
 .get h2 { font-size: clamp(30px, 4vw, 48px); line-height: 1.06; font-weight: 740; letter-spacing: -.035em; }
 .get p { margin-top: 14px; color: var(--muted); max-width: 50ch; }
 .reqs { list-style: none; padding: 0; margin-top: 26px; display: flex; flex-wrap: wrap; gap: 8px; }
@@ -322,11 +307,6 @@ button { font: inherit; color: inherit; }
   .screens button { flex: 1; padding: 9px 8px; font-size: 13.5px; }
 }
 
-/* ── textura de grão por cima de tudo (bem sutil) ── */
-body::after {
-  content: ''; position: fixed; inset: 0; z-index: 100; pointer-events: none; opacity: .035; mix-blend-mode: overlay;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-}
 
 /* ── prints que inclinam com o mouse e ampliam ao clicar ── */
 .zoom {
@@ -392,14 +372,6 @@ body::after {
 .savings.is-in .bar-fill { transform: scaleX(var(--after)); }
 .savings b { min-width: 52px; text-align: right; color: var(--teal); font-variant-numeric: tabular-nums; font-size: 16px; }
 
-/* ── luz que segue o cursor nos cartões ── */
-[data-spot] { position: relative; isolation: isolate; }
-[data-spot]::after {
-  content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: -1; opacity: 0; transition: opacity .3s;
-  background: radial-gradient(340px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--tone, var(--lilac)) 16%, transparent), transparent 60%);
-}
-[data-spot]:hover::after { opacity: 1; }
-.safe-list > div { --tone: var(--teal); }
 
 @media (max-width: 960px) { .compare-block { grid-template-columns: minmax(0, 1fr); } }
 @media (prefers-reduced-motion: reduce) { .zoom, .gif-shot { transform: none !important; } .bar-fill { transition: none; } }
